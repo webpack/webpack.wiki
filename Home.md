@@ -1,7 +1,7 @@
 # Documentation: 
 ### Webpack v1
 See [the docs at http://webpack.github.com/docs](http://webpack.github.com/docs)
-### Webpack v1
+### Webpack v2
 See [the docs at https://webpack.js.org/](https://webpack.js.org/). Still a WIP. 
 
 # Situation with Webpack 2
