@@ -15,5 +15,11 @@
 # Performance
 
 * Parser uses StackedSetMap (LevelDB-like datastructure) instead of Arrays
-* `Chunk.chunks` is no longer a array property. A Set is used internally and there are methods to access it.
+* `Chunk.chunks/parents/blocks` is no longer a array property. A Set is used internally and there are methods to access it.
 
+
+
+# TODO
+
+https://github.com/webpack/webpack/pull/5066
+https://github.com/webpack/webpack/pull/5155
