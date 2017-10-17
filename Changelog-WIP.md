@@ -23,3 +23,15 @@
 
 https://github.com/webpack/webpack/pull/5066
 https://github.com/webpack/webpack/pull/5155
+https://github.com/webpack/webpack/pull/5221
+https://github.com/webpack/webpack/pull/5229
+https://github.com/webpack/webpack/pull/5322
+https://github.com/webpack/webpack/pull/5359
+https://github.com/webpack/webpack/pull/5435
+https://github.com/webpack/webpack/pull/5459
+https://github.com/webpack/webpack/pull/5559
+https://github.com/webpack/webpack/pull/5651
+https://github.com/webpack/webpack/pull/5709
+https://github.com/webpack/webpack/pull/5739
+https://github.com/webpack/webpack/pull/5809
+https://github.com/webpack/webpack/pull/5815
