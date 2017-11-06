@@ -35,3 +35,4 @@ https://github.com/webpack/webpack/pull/5709
 https://github.com/webpack/webpack/pull/5739
 https://github.com/webpack/webpack/pull/5809
 https://github.com/webpack/webpack/pull/5815
+https://github.com/webpack/webpack/pull/5925
