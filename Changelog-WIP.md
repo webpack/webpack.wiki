@@ -1,8 +1,18 @@
+# Big changes
+
+* webpack now these supports module types:
+  * javascript/auto: (The default one in webpack 3) Javascript module with all module systems enabled: CommonJS, AMD, ESM
+  * javascript/esm: EcmaScript modules, all other module system are not available
+  * json: JSON data
+  * webassembly/experimental: WebAssembly modules (currently experimental)
+
 # Features
 
 * Instead of a JSONP function a JSONP array is used -> async support
 * Plugins added via CLI are prepended to take priority over config plugins
 * `sideEffects: false` is now supported in package.json
+* Module type is automatically choosen for mjs, json and wasm extensions. Other extensions need to be configured via module.rules[].type
+* Templates for chunks may no generate multiple assets
 
 # Bugfixes
 
