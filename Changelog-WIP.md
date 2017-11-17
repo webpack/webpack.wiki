@@ -13,19 +13,33 @@
 * `sideEffects: false` is now supported in package.json
 * Module type is automatically choosen for mjs, json and wasm extensions. Other extensions need to be configured via module.rules[].type
 * Templates for chunks may no generate multiple assets
+* added `loaderContext.rootContext` which points to the `context` options. Loaders may use it to make stuff relative to the application root.
 
 # Bugfixes
 
 * Generated comments no longer break on `*/`
+* webpack no longer modifies the passed options object
 
 # Changes
 
 * script tags are no longer `text/javascript` and `async` as this are the default values (saves a few bytes)
 
+# Removed features
+
+* removed `module.loaders`
+* removed `loaderContext.options`
+* removed `Compilation.notCacheable` flag
+
 # Performance
 
 * Parser uses StackedSetMap (LevelDB-like datastructure) instead of Arrays
 * `Chunk.chunks/parents/blocks` is no longer a array property. A Set is used internally and there are methods to access it.
+
+# Breaking changes for plugins
+
+* Chunk.chunks is no longer an Array. Use methods to modify.
+* `Parser.scope.renames` and `Parser.scope.definitions` are no longer Objects/Arrays, but Map/Sets.
+* `Compiler.options` is no longer set while applying plugins
 
 
 
