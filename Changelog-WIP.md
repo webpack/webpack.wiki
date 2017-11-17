@@ -1,18 +1,19 @@
 # Big changes
 
-* webpack now these supports module types:
-  * javascript/auto: (The default one in webpack 3) Javascript module with all module systems enabled: CommonJS, AMD, ESM
-  * javascript/esm: EcmaScript modules, all other module system are not available
-  * json: JSON data
-  * webassembly/experimental: WebAssembly modules (currently experimental)
 * Node.js 4 is no longer supported. Source Code was upgraded to a higher ecmascript version.
-* Resolving can now be configured with `module.rules[].resolve`. It's merged with the global configuration.
+* You may need to add `type: "javascript/esm"` when transforming JSON via loader to JS
 
 # Big features
 
+* webpack now these supports module types:
+  * javascript/auto: (The default one in webpack 3) Javascript module with all module systems enabled: CommonJS, AMD, ESM
+  * javascript/esm: EcmaScript modules, all other module system are not available
+  * json: JSON data, JSON data is passed through unchanged and isn't parsed
+  * webassembly/experimental: WebAssembly modules (currently experimental)
 * `sideEffects: false` is now supported in package.json
 * Instead of a JSONP function a JSONP array is used -> async support
 * `webpackInclude` and `webpackExclude` are supported by the magic comment for `import()`. They allow to filter files when using a dynamic expression.
+* Resolving can now be configured with `module.rules[].resolve`. It's merged with the global configuration.
 
 # Features
 
