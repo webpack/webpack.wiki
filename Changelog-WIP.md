@@ -6,6 +6,7 @@
   * json: JSON data
   * webassembly/experimental: WebAssembly modules (currently experimental)
 * Node.js 4 is no longer supported. Source Code was upgraded to a higher ecmascript version.
+* Resolving can now be configured with `module.rules[].resolve`. It's merged with the global configuration.
 
 # Big features
 
@@ -40,9 +41,6 @@
 * removed `loaderContext.options`
 * removed `Compilation.notCacheable` flag
 
-# Performance
-
-
 # Breaking changes for plugins
 
 * `Chunk.chunks/parents/blocks` are no longer Arrays. A Set is used internally and there are methods to access it.
@@ -54,5 +52,6 @@
 * Constructor arguments changed for all `Module`s
 * Merged options into options object for `ContextModule` and `resolveDependencies`
 * Changed and renamed dependencies for `import()
+* Moved `Compiler.resolvers` into `Compiler.resolverFactory` accessible with plugins
 
 # TODO
