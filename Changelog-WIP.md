@@ -5,20 +5,30 @@
   * javascript/esm: EcmaScript modules, all other module system are not available
   * json: JSON data
   * webassembly/experimental: WebAssembly modules (currently experimental)
+* Node.js 4 is no longer supported. Source Code was upgraded to a higher ecmascript version.
+
+# Big features
+
+* `sideEffects: false` is now supported in package.json
+* Instead of a JSONP function a JSONP array is used -> async support
+* `webpackInclude` and `webpackExclude` are supported by the magic comment for `import()`. They allow to filter files when using a dynamic expression.
 
 # Features
 
-* Instead of a JSONP function a JSONP array is used -> async support
 * Plugins added via CLI are prepended to take priority over config plugins
-* `sideEffects: false` is now supported in package.json
 * Module type is automatically choosen for mjs, json and wasm extensions. Other extensions need to be configured via module.rules[].type
 * Templates for chunks may no generate multiple assets
 * added `loaderContext.rootContext` which points to the `context` options. Loaders may use it to make stuff relative to the application root.
+* Error for chunk loading now includes more information and two new properties `type` and `request`.
+* Incorrect `options.dependencies` configurations now throw error
+* webpacks AST can be passed directly from loader to webpack to avoid extra parsing
+* When using more than 25 exports mangled export names are shorter.
 
 # Bugfixes
 
 * Generated comments no longer break on `*/`
 * webpack no longer modifies the passed options object
+* Compiler "watch-run" hook not has the Compiler as first parameter
 
 # Changes
 
@@ -32,33 +42,17 @@
 
 # Performance
 
-* Parser uses StackedSetMap (LevelDB-like datastructure) instead of Arrays
-* `Chunk.chunks/parents/blocks` is no longer a array property. A Set is used internally and there are methods to access it.
 
 # Breaking changes for plugins
 
-* Chunk.chunks is no longer an Array. Use methods to modify.
+* `Chunk.chunks/parents/blocks` are no longer Arrays. A Set is used internally and there are methods to access it.
 * `Parser.scope.renames` and `Parser.scope.definitions` are no longer Objects/Arrays, but Map/Sets.
+* Parser uses StackedSetMap (LevelDB-like datastructure) instead of Arrays
 * `Compiler.options` is no longer set while applying plugins
-
-
+* Harmony Dependencies has changed because of refactoring
+* `Dependency.getReference()` may now return a `weak` property. `Dependency.weak` is now used by the `Dependency` base class and returned in the base impl of `getReference()`
+* Constructor arguments changed for all `Module`s
+* Merged options into options object for `ContextModule` and `resolveDependencies`
+* Changed and renamed dependencies for `import()
 
 # TODO
-
-https://github.com/webpack/webpack/pull/5066
-https://github.com/webpack/webpack/pull/5155
-https://github.com/webpack/webpack/pull/5221
-https://github.com/webpack/webpack/pull/5229
-https://github.com/webpack/webpack/pull/5322
-https://github.com/webpack/webpack/pull/5359
-https://github.com/webpack/webpack/pull/5435
-https://github.com/webpack/webpack/pull/5459
-https://github.com/webpack/webpack/pull/5559
-https://github.com/webpack/webpack/pull/5651
-https://github.com/webpack/webpack/pull/5709
-https://github.com/webpack/webpack/pull/5739
-https://github.com/webpack/webpack/pull/5809
-https://github.com/webpack/webpack/pull/5815
-https://github.com/webpack/webpack/pull/5925
-https://github.com/webpack/webpack/pull/5945
-https://github.com/webpack/webpack/pull/5779
