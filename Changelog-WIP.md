@@ -41,6 +41,8 @@
 * removed `module.loaders`
 * removed `loaderContext.options`
 * removed `Compilation.notCacheable` flag
+* removed `NoErrorsPlugin`
+* removed `Dependency.isEqualResource`
 
 # Breaking changes for plugins
 
@@ -54,5 +56,6 @@
 * Merged options into options object for `ContextModule` and `resolveDependencies`
 * Changed and renamed dependencies for `import()
 * Moved `Compiler.resolvers` into `Compiler.resolverFactory` accessible with plugins
+* `Dependency.isEqualResource` has been replaced with `Dependency.getResourceIdentifier`
 
 # TODO
