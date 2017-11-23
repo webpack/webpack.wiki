@@ -5,7 +5,7 @@
 
 # Big features
 
-* webpack now these supports module types:
+* webpack now supports these module types:
   * javascript/auto: (The default one in webpack 3) Javascript module with all module systems enabled: CommonJS, AMD, ESM
   * javascript/esm: EcmaScript modules, all other module system are not available
   * json: JSON data, JSON data is passed through unchanged and isn't parsed
