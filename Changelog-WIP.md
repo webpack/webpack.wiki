@@ -25,12 +25,14 @@
 * Incorrect `options.dependencies` configurations now throw error
 * webpacks AST can be passed directly from loader to webpack to avoid extra parsing
 * When using more than 25 exports mangled export names are shorter.
+* webpack now looks for the `.wasm`, `.mjs`, `.js` and `.json` extensions in this order
 
 # Bugfixes
 
 * Generated comments no longer break on `*/`
 * webpack no longer modifies the passed options object
 * Compiler "watch-run" hook not has the Compiler as first parameter
+* add `chunkCallbackName` to the schema to allow configurating WebWorker template
 
 # Changes
 
@@ -43,6 +45,7 @@
 * removed `Compilation.notCacheable` flag
 * removed `NoErrorsPlugin`
 * removed `Dependency.isEqualResource`
+* removed `NewWatchingPlugin`
 
 # Breaking changes for plugins
 
