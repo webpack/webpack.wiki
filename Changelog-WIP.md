@@ -13,6 +13,7 @@
 * `javascript/esm` handles ESM more strict compared to `javascript/auto`:
   * Imported names need to exist on imported module
   * Non-ESM can only imported via `default` import, everything else (including namespace import) emit errors
+* In `.mjs` modules, imports need to have an extension. No extensions are tried.
 * `sideEffects: false` is now supported in package.json
 * Instead of a JSONP function a JSONP array is used -> async support
 * `webpackInclude` and `webpackExclude` are supported by the magic comment for `import()`. They allow to filter files when using a dynamic expression.
