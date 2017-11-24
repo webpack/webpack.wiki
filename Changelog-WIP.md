@@ -10,6 +10,9 @@
   * javascript/esm: EcmaScript modules, all other module system are not available
   * json: JSON data, JSON data is passed through unchanged and isn't parsed
   * webassembly/experimental: WebAssembly modules (currently experimental)
+* `javascript/esm` handles ESM more strict compared to `javascript/auto`:
+  * Imported names need to exist on imported module
+  * Non-ESM can only imported via `default` import, everything else (including namespace import) emit errors
 * `sideEffects: false` is now supported in package.json
 * Instead of a JSONP function a JSONP array is used -> async support
 * `webpackInclude` and `webpackExclude` are supported by the magic comment for `import()`. They allow to filter files when using a dynamic expression.
