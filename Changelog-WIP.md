@@ -2,13 +2,18 @@
 
 * Node.js 4 is no longer supported. Source Code was upgraded to a higher ecmascript version.
 * You may need to add `type: "javascript/esm"` when transforming JSON via loader to JS
-* You have to choose between two modes now: production or development
+* You have to choose (`mode` or `--mode`) between two modes now: production or development
   * production enables all kind of optimizations to generate optimized bundles
   * development enables comments and hint for development and enables the eval devtool
   * production doesn't support watching, development is optimized for fast incremental rebuilds
   * production also enables module concatenating (Scope Hoisting)
   * You can configure this in detail with the flags in `optimization.*`
+  * `process.env.NODE_ENV` are set to production or development (only in build code, not in config)
 * `import()` returns always a namespace object. CommonJS modules are wrapped into the default export
+  * This probably breaks your code, if you used to import CommonJs with `import()`
+* You no longer need to use these plugins:
+  * `NoEmitOnErrorsPlugin` -> `optimize.noEmitOnErrors` (on by default in production mode)
+  * `ModuleConcatenationPlugin` -> `optimize.concatenateModules` (on by default in production mode)
 
 
 # Big features
@@ -35,13 +40,17 @@
 
 * Plugins added via CLI are prepended to take priority over config plugins
 * Module type is automatically choosen for mjs, json and wasm extensions. Other extensions need to be configured via module.rules[].type
-* Templates for chunks may no generate multiple assets
+* Templates for chunks may now generate multiple assets
 * added `loaderContext.rootContext` which points to the `context` options. Loaders may use it to make stuff relative to the application root.
 * Error for chunk loading now includes more information and two new properties `type` and `request`.
 * Incorrect `options.dependencies` configurations now throw error
 * webpacks AST can be passed directly from loader to webpack to avoid extra parsing
 * When using more than 25 exports mangled export names are shorter.
 * webpack now looks for the `.wasm`, `.mjs`, `.js` and `.json` extensions in this order
+* Sizes are now shown in kiB instead of kB in Stats
+* A resource query is supported in context
+* `output.pathinfo` now on by default in develoment mode
+* in-memory caching is not off by default in production
 
 # Bugfixes
 
