@@ -2,6 +2,14 @@
 
 * Node.js 4 is no longer supported. Source Code was upgraded to a higher ecmascript version.
 * You may need to add `type: "javascript/esm"` when transforming JSON via loader to JS
+* You have to choose between two modes now: production or development
+  * production enables all kind of optimizations to generate optimized bundles
+  * development enables comments and hint for development and enables the eval devtool
+  * production doesn't support watching, development is optimized for fast incremental rebuilds
+  * production also enables module concatenating (Scope Hoisting)
+  * You can configure this in detail with the flags in `optimization.*`
+* `import()` returns always a namespace object. CommonJS modules are wrapped into the default export
+
 
 # Big features
 
@@ -13,11 +21,15 @@
 * `javascript/esm` handles ESM more strict compared to `javascript/auto`:
   * Imported names need to exist on imported module
   * Non-ESM can only imported via `default` import, everything else (including namespace import) emit errors
-* In `.mjs` modules, imports need to have an extension. No extensions are tried.
+* In `.mjs` modules
+  * imports need to have an extension. No extensions are tried.
+  * non-esm modules can only imported via default export
+  * exports need to exists when importing
 * `sideEffects: false` is now supported in package.json
 * Instead of a JSONP function a JSONP array is used -> async support
 * `webpackInclude` and `webpackExclude` are supported by the magic comment for `import()`. They allow to filter files when using a dynamic expression.
 * Resolving can now be configured with `module.rules[].resolve`. It's merged with the global configuration.
+* Sone Plugin options are now validated
 
 # Features
 
@@ -53,6 +65,10 @@
 
 # Breaking changes for plugins
 
+* new plugin system
+  * `plugin` method is backward-compatible
+  * Plugins should use `Compiler.hooks.xxx.tap(<plugin name>, fn)` now
+* New major version of enhanced-resolve
 * `Chunk.chunks/parents/blocks` are no longer Arrays. A Set is used internally and there are methods to access it.
 * `Parser.scope.renames` and `Parser.scope.definitions` are no longer Objects/Arrays, but Map/Sets.
 * Parser uses StackedSetMap (LevelDB-like datastructure) instead of Arrays
@@ -64,5 +80,9 @@
 * Changed and renamed dependencies for `import()
 * Moved `Compiler.resolvers` into `Compiler.resolverFactory` accessible with plugins
 * `Dependency.isEqualResource` has been replaced with `Dependency.getResourceIdentifier`
+
+# Performance
+
+* Multiple performance improvements, especially for faster incremental rebuilds
 
 # TODO
