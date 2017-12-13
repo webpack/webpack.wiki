@@ -94,3 +94,32 @@
 * `Dependency.isEqualResource` has been replaced with `Dependency.getResourceIdentifier`
 
 # TODO
+
+---
+
+# Big features
+
+* Upgrade uglifyjs-webpack-plugin to v1
+* production mode now minimizes by default
+* `optimization.minimize` has been added
+* `optimization.minimizer` has been added to configurate minimizers and options
+* CLI has been move to webpack-cli, you need to install `webpack-cli` to use the CLI
+* The ProgressPlugin (`--progress`) now displays plugin names
+
+# Features
+
+* Parser now understand `new Foo()` expressions
+* Parser can now evaluate `**`, `&`, `|`, `^`, `>>>`, `>>`, `<<` and `~`
+* `Rule.ident` is not allowed by schema
+* constant replacements now don't need `__webpack_require__` and argument is omitted
+* The concatenated module now generates a bit less code
+
+# Breaking changes for Plugin authors
+
+* Methods on `Template` are now static
+* A new RuntimeTemplate class has been added and `outputOptions` and `requestShortener` has been moved to this class
+  * Many methods has been updated to use the RuntimeTemplate instead
+  * We plan to move code which accesses the runtime to this new class
+* `Module.meta` has been replaced with `Module.buildMeta`
+* `Module.buildInfo` and `Module.factoryMeta` have been added
+* Some properties of `Module` have been moved into the new objects
