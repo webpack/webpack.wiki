@@ -88,7 +88,6 @@
 * Configuration
   * Module type is automatically choosen for mjs, json and wasm extensions. Other extensions need to be configured via `module.rules[].type`
   * Incorrect `options.dependencies` configurations now throw error
-  * `Rule.ident` is now allowed by schema
   * `sideEffects` can be overriden via module.rules
   * `output.hashFunction` can now be a Constructor to a custom hash function
     * You can provide a non-cryto hash function for performance reasons
@@ -145,16 +144,11 @@
 * Using `module.id/loaded` now correctly bails out of Module Concatentation (Scope Hoisting)
 * OccurenceOrderPlugin now sorts modules in correct order (instead of reversed)
 * timestamps for files are read from watcher when calling `Watching.invalidate`
-* Avoid using `process.exit` and use `process.exitCode` instead
-* fix bluebird warning in `webpack/hot/signal`
 * fix incorrect `-!` behavior with post loaders
 * add `run` and `watchRun` hooks for `MultiCompiler`
 * `this` is now undefined in ESM
-* Initial chunks no longer contribute to chunkhash of runtime chunk and hashes don't occur in chunk hash map
 * VariableDeclaration are correctly identified as `var`, `const` or `let`
 * Parser now parse the source code with the correct source type (module/script) when the module type `javascript/dynamic` or `javascript/module` is used.
-* don't crash on arrays with empty items
-* workaround for node 8 and 9 bug while reading empty env values
 * don't crash on missing modules with `buildMeta` of null
 * add `original-fs` module for electron targets
 * HMRPlugin can be added to the Compiler outside of `plugins`
