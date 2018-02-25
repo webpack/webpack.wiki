@@ -90,7 +90,7 @@
   * Incorrect `options.dependencies` configurations now throw error
   * `sideEffects` can be overriden via module.rules
   * `output.hashFunction` can now be a Constructor to a custom hash function
-    * You can provide a non-cryto hash function for performance reasons
+    * You can provide a non-crypto hash function for performance reasons
   * add `output.globalObject` config option to allow to choose the global object reference in runtime exitCode
 * Runtime
   * Error for chunk loading now includes more information and two new properties `type` and `request`.
