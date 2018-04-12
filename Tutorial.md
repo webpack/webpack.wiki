@@ -1,1 +1,1 @@
-# THIS IS OLD -> head over to http://webpack.github.io/docs/
+# THIS IS OLD -> head over to https://webpack.js.org/concepts/
